@@ -6,7 +6,7 @@
   var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   var MONFULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  var view = 'all', comp = 'all';
+  var view = listEl.getAttribute('data-results-only') ? 'results' : 'all', comp = 'all';
 
   function isUs(n) { return /oners/i.test(n); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -66,7 +66,7 @@
       html += up.length ? up.map(row).join('') : '<div class="match-empty">No upcoming fixtures right now.</div>';
     }
     if (view !== 'upcoming') {
-      html += '<div class="match-group-title" style="margin-top:44px;">Results</div>';
+      if (!listEl.getAttribute('data-results-only')) html += '<div class="match-group-title" style="margin-top:44px;">Results</div>';
       var cur = '';
       if (!res.length) html += '<div class="match-empty">No results yet.</div>';
       res.forEach(function (m) {
