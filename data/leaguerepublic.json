@@ -1047,8 +1047,8 @@
   "time": "20:30",
   "home": "ONERS FC",
   "away": "OFC Casuals",
-  "hs": null,
-  "as_": null,
+  "hs": 3,
+  "as_": 1,
   "note": "",
   "venue": "NLCS (Singapore) - Pitch #2"
  },
@@ -1387,6 +1387,19 @@
   "away": "FC Löwen",
   "hs": null,
   "as_": null,
+  "note": "",
+  "venue": ""
+ },
+ {
+  "source": "league",
+  "competition": "1-SPORTS Sunday League S4 Div 1",
+  "stage": "",
+  "date": "2026-10-18",
+  "time": "",
+  "home": "ONERS FC",
+  "away": "(Pens 4-3)",
+  "hs": 2,
+  "as_": 2,
   "note": "",
   "venue": ""
  }
