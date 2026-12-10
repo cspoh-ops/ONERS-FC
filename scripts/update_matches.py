@@ -93,28 +93,105 @@ def parse_matchhub(text):
     return out
 
 
+# Default competition label for each LeagueRepublic season (used only for NEW matches;
+# matches we already know keep their own competition/stage label).
+SEASON_COMP = {
+    "177772501": "1-SPORTS Sunday League S1 Div 1",
+    "200968306": "1-SPORTS Sunday League S2 Div 1",
+    "982892040": "1-SPORTS Sunday League S3 Div 1",
+    "892533189": "1-SPORTS Sunday League S4 Div 1",
+    "499456051": "1-SPORTS Sunday League S5 Div 1",
+    "178401855": "1-SPORTS Social 7s League S1 Div 1",
+}
+DATE_RE = re.compile(r"\d\d/\d\d/\d\d|TBC")
+
+
+def parse_team_page(text, comp):
+    """Parse the 'Results' and 'Upcoming' blocks of a LeagueRepublic team page."""
+    lines = [l.strip() for l in text.split("\n") if l.strip()]
+    try:
+        start = lines.index("Results")
+    except ValueError:
+        return []
+    L = lines[start:]
+    for i, l in enumerate(L):
+        if l.startswith("Never miss"):
+            L = L[:i]; break
+    out, j = [], 0
+    while j < len(L):
+        if not DATE_RE.fullmatch(L[j]):
+            j += 1; continue
+        date = L[j]; k = j + 1
+        time = ""
+        if k < len(L) and re.fullmatch(r"\d\d:\d\d", L[k]):
+            time = L[k]; k += 1
+        if k >= len(L):
+            break
+        home = L[k]; k += 1
+        hs = as_ = None; venue = ""
+        if k < len(L) and re.fullmatch(r"\d+ - \d+", L[k]):
+            hs, as_ = [int(x) for x in L[k].split(" - ")]; k += 1
+            away = L[k]; k += 1
+        elif k < len(L) and L[k] == "VS":
+            away = L[k + 1]; k += 2
+            if k < len(L) and not DATE_RE.fullmatch(L[k]) and L[k] not in ("Matches", "Upcoming"):
+                venue = "" if L[k] == "-" else L[k]; k += 1
+        else:
+            j = k; continue
+        iso = None
+        if date != "TBC":
+            d, m, y = date.split("/"); iso = f"20{y}-{m}-{d}"
+        out.append(dict(source="league", competition=comp, stage="", date=iso,
+                        time=("" if time in ("", "00:00") else time),
+                        home=home, away=away, hs=hs, as_=as_, note="", venue=venue))
+        j = k
+    return out
+
+
+def merge_league(existing, scraped):
+    """Update/insert scraped matches into the existing list (never deletes history)."""
+    merged = [dict(m) for m in existing]
+    for s_ in scraped:
+        hit = None
+        for e in merged:                                   # same game, same day
+            if e["home"] == s_["home"] and e["away"] == s_["away"] and e["date"] == s_["date"]:
+                hit = e; break
+        if hit is None:                                    # an unplayed fixture that now has a date/score
+            for e in merged:
+                if (e["home"] == s_["home"] and e["away"] == s_["away"] and e["competition"] == s_["competition"]
+                        and e.get("hs") is None):
+                    hit = e; break
+        if hit is None:
+            merged.append(dict(s_))
+        else:
+            for key in ("date", "time", "hs", "as_"):
+                hit[key] = s_[key]
+            if s_["venue"]:
+                hit["venue"] = s_["venue"]
+    return merged
+
+
 def fetch_leaguerepublic():
     s = requests.Session(); s.headers.update(HEADERS)
     r = s.get(LR + "/selectCompetition.html", timeout=40); r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     sel = soup.find("select", id="fixtureGroupsPageContent.filterOuterSeasonID")
-    seasons = [o["value"] for o in sel.find_all("option")]
-    found = []
-    for sid in seasons:
-        p = 1
-        while p <= 10:
-            url = f"{LR}/matchHub/{sid}/-1_-1/{ONERS_TEAM_ID}/-1/-1/-1/-1/true" + (f"/{p}" if p > 1 else "") + ".html"
-            resp = s.get(url, timeout=40); resp.raise_for_status()
-            page = BeautifulSoup(resp.text, "html.parser")
-            main = page.find("main") or page
-            text = main.get_text("\n")
-            if "ONERS" not in text:
-                break
-            found += [m for m in parse_matchhub(text) if is_oners(m["home"]) or is_oners(m["away"])]
-            if not any(a.get_text(strip=True) == "Next" for a in main.find_all("a")):
-                break
-            p += 1
-    return found
+    seasons = [(o["value"], o.get_text(strip=True)) for o in sel.find_all("option")]
+    scraped = []
+    for sid, name in seasons:
+        resp = s.get(f"{LR}/team/{sid}/{ONERS_TEAM_ID}.html", timeout=40)
+        if resp.status_code != 200:
+            print(f"  ! season {name}: HTTP {resp.status_code}", file=sys.stderr); continue
+        main = BeautifulSoup(resp.text, "html.parser").find("main")
+        if not main:
+            continue
+        got = [m for m in parse_team_page(main.get_text("\n"), SEASON_COMP.get(sid, name))
+               if is_oners(m["home"]) or is_oners(m["away"])]
+        print(f"  season {name}: {len(got)} matches on team page")
+        scraped += got
+    if not scraped:
+        raise RuntimeError("no ONERS FC matches found on any LeagueRepublic team page")
+    return merge_league(load("leaguerepublic.json"), scraped)
 
 
 # ---------------------------------------------------------------- Google Sheet
@@ -176,6 +253,7 @@ def finish(ms):
 
 def main():
     updated = {}
+    failed = []
     for name, fn in (("leaguerepublic.json", fetch_leaguerepublic), ("friendlies.json", fetch_friendlies)):
         try:
             fresh = fn()
@@ -189,7 +267,10 @@ def main():
             print(f"{name}: {len(fresh)} matches (was {len(prev)})")
         except Exception as e:
             print(f"{name}: FAILED ({e}); keeping previous data ({len(load(name))} matches)", file=sys.stderr)
+            failed.append(name)
     build()
+    if failed:
+        sys.exit("FAILED sources: " + ", ".join(failed))
 
 
 def build():
