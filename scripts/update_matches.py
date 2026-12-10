@@ -131,6 +131,8 @@ def parse_team_page(text, comp):
         hs = as_ = None; venue = ""
         if k < len(L) and re.fullmatch(r"\d+ - \d+", L[k]):
             hs, as_ = [int(x) for x in L[k].split(" - ")]; k += 1
+            if k < len(L) and L[k].startswith("("):          # e.g. (Pens 4-3)
+                k += 1
             away = L[k]; k += 1
         elif k < len(L) and L[k] == "VS":
             away = L[k + 1]; k += 2
