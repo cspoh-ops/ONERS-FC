@@ -39,7 +39,8 @@ def save(name, obj):
 
 
 def is_oners(s):
-    return "oners" in (s or "").lower()
+    """True only for the first team, exactly 'ONERS FC' (not ONERS Academy etc.)."""
+    return re.sub(r"\s+", " ", (s or "")).strip().lower() == "oners fc"
 
 
 # ---------------------------------------------------------------- LeagueRepublic
