@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 22:57 SGT",
+ "updated": "2026-12-13 09:31 SGT",
  "matches": [
   {
    "source": "friendly",
@@ -1613,15 +1613,15 @@
   },
   {
    "source": "league",
-   "competition": "1-SPORTS Social 7s League S1 Div 1",
+   "competition": "1-SPORTS Sunday League S5 Div 1",
    "stage": "",
-   "date": "2026-12-31",
+   "date": "2026-12-13",
    "time": "",
-   "home": "1SG FC",
+   "home": "Temasek Raptors FC",
    "away": "ONERS FC",
    "hs": null,
    "note": "",
-   "venue": "NLCS (Singapore) - Pitch #2",
+   "venue": "",
    "as": null,
    "id": 116
   },
@@ -1631,7 +1631,7 @@
    "stage": "",
    "date": "2026-12-31",
    "time": "",
-   "home": "OFC Casuals",
+   "home": "1SG FC",
    "away": "ONERS FC",
    "hs": null,
    "note": "",
@@ -1645,8 +1645,8 @@
    "stage": "",
    "date": "2026-12-31",
    "time": "",
-   "home": "ONERS FC",
-   "away": "Lions VII",
+   "home": "OFC Casuals",
+   "away": "ONERS FC",
    "hs": null,
    "note": "",
    "venue": "NLCS (Singapore) - Pitch #2",
@@ -1660,7 +1660,7 @@
    "date": "2026-12-31",
    "time": "",
    "home": "ONERS FC",
-   "away": "J-Heat",
+   "away": "Lions VII",
    "hs": null,
    "note": "",
    "venue": "NLCS (Singapore) - Pitch #2",
@@ -1674,12 +1674,26 @@
    "date": "2026-12-31",
    "time": "",
    "home": "ONERS FC",
-   "away": "Naidu Nanyang United",
+   "away": "J-Heat",
    "hs": null,
    "note": "",
    "venue": "NLCS (Singapore) - Pitch #2",
    "as": null,
    "id": 120
+  },
+  {
+   "source": "league",
+   "competition": "1-SPORTS Social 7s League S1 Div 1",
+   "stage": "",
+   "date": "2026-12-31",
+   "time": "",
+   "home": "ONERS FC",
+   "away": "Naidu Nanyang United",
+   "hs": null,
+   "note": "",
+   "venue": "NLCS (Singapore) - Pitch #2",
+   "as": null,
+   "id": 121
   },
   {
    "source": "league",
@@ -1693,7 +1707,7 @@
    "note": "",
    "venue": "NLCS (Singapore) - Pitch #2",
    "as": null,
-   "id": 121
+   "id": 122
   },
   {
    "source": "league",
@@ -1707,7 +1721,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 122
+   "id": 123
   },
   {
    "source": "league",
@@ -1721,7 +1735,7 @@
    "note": "",
    "venue": "NLCS (Singapore) - Pitch #2",
    "as": null,
-   "id": 123
+   "id": 124
   },
   {
    "source": "league",
@@ -1735,7 +1749,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 124
+   "id": 125
   },
   {
    "source": "league",
@@ -1749,7 +1763,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 125
+   "id": 126
   },
   {
    "source": "league",
@@ -1763,7 +1777,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 126
+   "id": 127
   },
   {
    "source": "league",
@@ -1777,7 +1791,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 127
+   "id": 128
   },
   {
    "source": "league",
@@ -1791,7 +1805,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 128
+   "id": 129
   },
   {
    "source": "league",
@@ -1805,7 +1819,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 129
+   "id": 130
   },
   {
    "source": "league",
@@ -1819,7 +1833,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 130
+   "id": 131
   },
   {
    "source": "league",
@@ -1833,7 +1847,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 131
+   "id": 132
   },
   {
    "source": "league",
@@ -1847,7 +1861,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 132
+   "id": 133
   },
   {
    "source": "league",
@@ -1861,7 +1875,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 133
+   "id": 134
   },
   {
    "source": "league",
@@ -1875,7 +1889,7 @@
    "note": "",
    "venue": "",
    "as": null,
-   "id": 134
+   "id": 135
   },
   {
    "source": "league",
@@ -1885,20 +1899,6 @@
    "time": "",
    "home": "ONERS FC",
    "away": "FC Löwen",
-   "hs": null,
-   "note": "",
-   "venue": "",
-   "as": null,
-   "id": 135
-  },
-  {
-   "source": "league",
-   "competition": "1-SPORTS Sunday League S5 Div 1",
-   "stage": "",
-   "date": null,
-   "time": "",
-   "home": "Temasek Raptors FC",
-   "away": "ONERS FC",
    "hs": null,
    "note": "",
    "venue": "",
