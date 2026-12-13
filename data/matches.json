@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 09:31 SGT",
+ "updated": "2026-12-13 21:34 SGT",
  "matches": [
   {
    "source": "friendly",
@@ -1619,10 +1619,10 @@
    "time": "",
    "home": "Temasek Raptors FC",
    "away": "ONERS FC",
-   "hs": null,
+   "hs": 1,
    "note": "",
    "venue": "",
-   "as": null,
+   "as": 3,
    "id": 116
   },
   {
