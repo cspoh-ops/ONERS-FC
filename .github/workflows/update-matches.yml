@@ -2,7 +2,7 @@ name: Update matches
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 06:30 Singapore time, every day
+    - cron: "20 */3 * * *"   # every 3 hours (UTC), all day
   workflow_dispatch: {}       # lets you press "Run workflow" manually
 
 permissions:

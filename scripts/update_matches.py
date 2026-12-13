@@ -282,7 +282,12 @@ def build():
         for m in load(name):
             m = dict(m); m["as_"] = m.pop("as_", m.pop("as", None)); allm.append(m)
     ms = finish(allm)
-    payload = {"updated": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M SGT"), "matches": ms}
+    try:  # keep the old "updated" stamp when nothing changed, so no needless commits/deploys
+        prev = json.load(open(path("data", "matches.json"), encoding="utf-8"))
+        same = prev.get("matches") == ms
+    except Exception:
+        prev, same = {}, False
+    payload = {"updated": (prev.get("updated") if same else dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M SGT")), "matches": ms}
     with open(path("data", "matches.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     with open(path("js", "matches-data.js"), "w", encoding="utf-8") as f:
